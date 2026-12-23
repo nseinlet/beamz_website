@@ -3,11 +3,12 @@ import markdown
 
 from django.contrib import admin
 from django.contrib.auth.models import User
-from django.core.mail import send_mail
+from django.core.mail import send_mail, EmailMultiAlternatives
 from django.db import models
 from django.template.loader import render_to_string
 from django.utils.html import strip_tags
 from django.utils.safestring import mark_safe
+from django.conf import settings
 
 from beamz_website.models.blacklist import BlackList
 
@@ -67,9 +68,14 @@ class MailingRecipient(models.Model):
     def send_mailing(self):
         md = markdown.Markdown(extensions=["fenced_code"])
         msg = mark_safe(md.convert(self.mailing.message))
+        txt_message = render_to_string("mail/"+self.mailing.template+".txt", {'message': msg, 'email': self.email})
         html_message = render_to_string("mail/"+self.mailing.template+".html", {'message': msg, 'email': self.email})
+        unsubscribe_url = f"mailto:{settings.UNSUBSCRIBE_EMAIL}?subject=unsubscribe" if hasattr(settings, 'EMAIL_UNSUBSCRIBE') else "/unsubscribe/"
         try:
-            send_mail(self.mailing.title, strip_tags(html_message), None, [self.email], html_message=html_message)
+            mail = EmailMultiAlternatives(self.mailing.title, txt_message, None, [self.email], headers={"List-Unsubscribe": f"<{unsubscribe_url}>"})
+            mail.attach_alternative(html_message, "text/html")
+            mail.send()
+
         except Exception as e:
             _logger.error("Impossible to send email")
             _logger.error(e)

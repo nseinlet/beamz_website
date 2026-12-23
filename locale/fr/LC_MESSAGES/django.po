@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-03-09 19:26+0000\n"
+"POT-Creation-Date: 2026-06-22 09:47+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -128,7 +128,7 @@ msgid "Contact US"
 msgstr "Contactez nous"
 
 #: templates/contactus.html:14 templates/pricing.html:98
-#: templates/website-base.html:136
+#: templates/website-base.html:139
 msgid "Contact us"
 msgstr "Contactez nous"
 
@@ -136,7 +136,7 @@ msgstr "Contactez nous"
 msgid "Documentation"
 msgstr "Documentation"
 
-#: templates/contactus.html:38 templates/website-base.html:127
+#: templates/contactus.html:38 templates/website-base.html:130
 msgid "Contact"
 msgstr "Contact"
 
@@ -583,31 +583,71 @@ msgstr "Analyse statique"
 msgid "Second-order analysis"
 msgstr "Analyse de second ordre"
 
-#: templates/pricing.html:271
+#: templates/website-base.html:48
+msgid "Modal analysis"
+msgstr "Analyse modale"
+
+#: templates/pricing.html:279
+#, fuzzy
+#| msgid "Static analysis"
+msgid "Dynamic analysis"
+msgstr "Analyse statique"
+
+#: templates/pricing.html:286
+#, fuzzy
+#| msgid "Static analysis"
+msgid "Seismic analysis"
+msgstr "Analyse statique"
+
+#: templates/pricing.html:293
+#, fuzzy
+#| msgid "Static analysis"
+msgid "Stochastic analysis"
+msgstr "Analyse statique"
+
+#: templates/pricing.html:300
+#, fuzzy
+#| msgid "Unlimited analysis"
+msgid "Nonlinear analysis"
+msgstr "Analyses illimitées"
+
+#: templates/pricing.html:307
+#, fuzzy
+#| msgid "Static analysis"
+msgid "Plastic analysis"
+msgstr "Analyse statique"
+
+#: templates/pricing.html:314
+#, fuzzy
+#| msgid "Unlimited analysis"
+msgid "Influence line analysis"
+msgstr "Analyses illimitées"
+
+#: templates/pricing.html:320
 msgid "Dedicated servers"
 msgstr "Serveurs dédiés"
 
-#: templates/pricing.html:276
+#: templates/pricing.html:325
 msgid "Dedicated compute module"
 msgstr "Moteur de calcul dédié"
 
-#: templates/pricing.html:283
+#: templates/pricing.html:332
 msgid "Dedicated storage server"
 msgstr "Serveur de stockage privé"
 
-#: templates/pricing.html:290
+#: templates/pricing.html:339
 msgid "On-premise deployment"
 msgstr "Déploiement sur site"
 
-#: templates/pricing.html:300
+#: templates/pricing.html:349
 msgid "Sharing with students from same school/university"
 msgstr "Partage avec les étudiants de la même école/université"
 
-#: templates/pricing.html:303
+#: templates/pricing.html:352
 msgid "Require additional module, ask for quote."
 msgstr "Nécessite un module additionnel, demandez un devis."
 
-#: templates/pricing.html:306
+#: templates/pricing.html:355
 msgid "Require additional module on your infrastructure, ask for quote."
 msgstr ""
 "Nécessite un module additionnel sur votre infrastructure, demandez un devis."
@@ -832,15 +872,21 @@ msgstr "FaQ"
 msgid "Licence"
 msgstr "Licence"
 
-#: templates/website-base.html:140
+#: templates/website-base.html:126
+#, fuzzy
+#| msgid "Services"
+msgid "Service status"
+msgstr "Services"
+
+#: templates/website-base.html:143
 msgid "About us"
 msgstr "Qui sommes-nous"
 
-#: templates/website-base.html:153
+#: templates/website-base.html:156
 msgid "Still not a user?"
 msgstr "Pas encore utilisateur?"
 
-#: templates/website-base.html:155
+#: templates/website-base.html:158
 msgid "Sign up!"
 msgstr "Enregistrez-vous!"
 

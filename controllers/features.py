@@ -12,3 +12,15 @@ def second_order(request):
     if lang == 'fr':
         return render(request, 'features/secondorder_fr.html', {})
     return render(request, 'features/secondorder.html', {})
+
+def buckling(request):
+    lang = get_language()
+    if lang == 'fr':
+        return render(request, 'features/buckling_fr.html', {})
+    return render(request, 'features/buckling.html', {})
+
+def modal(request):
+    lang = get_language()
+    if lang == 'fr':
+        return render(request, 'features/modal_fr.html', {})
+    return render(request, 'features/modal.html', {})

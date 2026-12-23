@@ -30,20 +30,23 @@
                 <ul class="nav col-12 col-lg-auto me-lg-auto mb-2 justify-content-center mb-md-0">
                   <li><a href="/{{ LANGUAGE_CODE }}/" class="nav-link px-2 {% block menuclass-home %}text-secondary{% endblock %}">{% trans 'Home' %}</a></li>
                   <li><a href="/{{ LANGUAGE_CODE }}/blog" class="nav-link px-2 {% block menuclass-blog %}text-secondary{% endblock %}">{% trans 'Blog'%}</a></li>
-                  <li><a href="/{{ LANGUAGE_CODE }}/features" id="featuresDropdownMainMenu" class="nav-link px-2 {% block menuclass-features %}text-secondary{% endblock %}">{% trans 'Features'%}</a></li>
-                  
                     <!-- "Features" dropdown -->
-                      <li class="nav-item dropdown">
+                      <li class="nav-item dropdown d-flex" id="featuresMenu">
+                        <a href="/{{ LANGUAGE_CODE }}/features" id="featuresDropdownMainMenu" class="nav-link ps-2 pe-1 {% block menuclass-features %}text-secondary{% endblock %}">{% trans 'Features'%}</a>
                         <a href="#"
-                          class="nav-link px-2 {% block menuclass-features-sub %}text-secondary{% endblock %} dropdown-toggle"
+                          class="nav-link ps-0 pe-2 {% block menuclass-features-sub %}text-secondary{% endblock %} dropdown-toggle"
                           id="featuresDropdown"
                           role="button"
                           data-bs-toggle="dropdown"
+                          data-bs-reference="parent"
+                          aria-labelledby="featuresDropdownMainMenu"
                           aria-expanded="false">
                         </a>
                         <ul class="dropdown-menu" aria-labelledby="featuresDropdownMainMenu">
                           <li><a class="dropdown-item" href="/{{ LANGUAGE_CODE }}/features/static">{% trans 'Static analysis' %}</a></li>
                           <li><a class="dropdown-item" href="/{{ LANGUAGE_CODE }}/features/second-order">{% trans 'Second order analysis' %}</a></li>
+                          <li><a class="dropdown-item" href="/{{ LANGUAGE_CODE }}/features/modal">{% trans 'Modal analysis' %}</a></li>
+                          <li><a class="dropdown-item" href="/{{ LANGUAGE_CODE }}/features/buckling">{% trans 'Linear stability' %}</a></li>
                         </ul>
                       </li>
                       <!-- End of "Features" dropdown -->
@@ -92,6 +95,28 @@
               </div>
             </div>
           </header>
+          <script>
+            const featuresMenu = document.getElementById('featuresMenu');
+            const featuresDropdown = document.getElementById('featuresDropdown');
+            featuresMenu.addEventListener('pointerenter', (event) => {
+              if (event.pointerType === 'mouse') {
+                const previouslyFocused = document.activeElement;
+                bootstrap.Dropdown.getOrCreateInstance(featuresDropdown).show();
+                if (document.activeElement === featuresDropdown && previouslyFocused !== featuresDropdown) {
+                  if (previouslyFocused === document.body) {
+                    featuresDropdown.blur();
+                  } else {
+                    previouslyFocused.focus({ preventScroll: true });
+                  }
+                }
+              }
+            });
+            featuresMenu.addEventListener('pointerleave', (event) => {
+              if (event.pointerType === 'mouse') {
+                bootstrap.Dropdown.getOrCreateInstance(featuresDropdown).hide();
+              }
+            });
+          </script>
           {% block main %}
           <content>
             {% block content %}{% endblock %}

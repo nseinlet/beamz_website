@@ -1,0 +1,93 @@
+{% extends "website-base.html" %}
+{% load i18n %}
+
+{% block canonicalurl %}/fr/features/modal{% endblock %}
+{% block title %}Fonctionnalités - analyse modale{% endblock %}
+
+{% block menuclass-features %}text-white{% endblock %}
+{% block menuclass-features-sub %}text-white{% endblock %}
+
+{% block main %}
+<div class="container">
+  <main>
+<h1>Analyse modale d'une structure en 2D</h1>
+<p>L'<b>analyse modale</b> (ou analyse vibrationnelle) est une méthode dynamique qui détermine les <b>fréquences propres</b> et les <b>modes de vibration</b> naturels d'une structure.
+Contrairement à l'analyse statique qui étudie la réponse à des charges constantes, l'analyse modale révèle comment une structure vibre naturellement lorsqu'elle est perturbée.
+Cette information est essentielle pour éviter la résonance avec des sources d'excitation (machines, vent, séisme) et garantir le confort et la sécurité des ouvrages.</p>
+
+<h3>1. Qu'est-ce que l'analyse modale ?</h3>
+<p>L'analyse modale consiste à <b>déterminer les propriétés vibrationnelles inhérentes à une structure</b> : ses fréquences naturelles et les formes de déformation associés à chacune.
+Ces propriétés sont caractéristiques de la structure elle-même (géométrie, rigidité, masse, conditions aux limites) et ne dépendent pas du chargement appliqué.</p>
+<p>Lorsqu'une structure est soumise à une perturbation (choc, vibration, séisme), elle vibre selon une combinaison de ses modes naturels. Si la fréquence d'excitation coïncide avec une fréquence propre, on observe un phénomène de <b>résonance</b> qui peut amplifier considérablement les déformations.</p>
+
+<h3>2. Fréquences propres et modes de vibration</h3>
+<p>Pour une structure à <b>n degrés de liberté</b>, on obtient <b>n fréquences propres</b> et <b>n modes de vibration</b> associés. Chaque mode se définit par :</p>
+<ul>
+  <li><b>La fréquence propre</b> (ω ou f en Hz) : la vitesse à laquelle la structure vibre naturellement dans ce mode.</li>
+  <li><b>La forme modale</b> : la déformation relative de la structure lorsqu'elle vibre dans ce mode. L'amplitude affichée est arbitraire.</li>
+  <li><b>Le facteur de participation modale</b> : indique l'importance du mode dans la réponse globale de la structure.</li>
+</ul>
+<p>Les premiers modes sont généralement les plus importants car ils correspondent aux déformations les plus amples et sont souvent les plus faciles à exciter.</p>
+
+<h3>3. Analyse modale vs analyse de flambement</h3>
+<p>Les deux analyses résolvent des problèmes aux valeurs propres, mais avec des objectifs et des matrices différents :</p>
+<table class="table table-bordered">
+  <tr><th scope="col">Critère</th><th scope="col">Analyse modale</th><th scope="col">Analyse de flambement</th></tr>
+  <tr><th scope="row">Objectif</th><td>Déterminer les fréquences propres et modes de vibration</td><td>Identifier les charges critiques d'instabilité</td></tr>
+  <tr><th scope="row">Domaine</th><td>Dynamique</td><td>Stabilité (statique)</td></tr>
+  <tr><th scope="row">Résultats</th><td>Fréquences naturelles (Hz), modes vibrationnels</td><td>Facteurs de charge critiques, modes de flambement</td></tr>
+  <tr><th scope="row">Problème aux valeurs propres</th><td>(K − ω²M)·φ = 0</td><td>(K<sub>E</sub> − λ·K<sub>G</sub>)·φ = 0</td></tr>
+  <tr><th scope="row">Matrices en jeu</th><td>Rigidité K et masse M</td><td>Rigidité élastique K<sub>E</sub> et rigidité géométrique K<sub>G</sub></td></tr>
+</table>
+<p>En résumé, l'analyse modale cherche <b>à quelle fréquence</b> une structure vibre naturellement, tandis que l'analyse de flambement cherche <b>quand</b> elle perd sa stabilité sous compression.</p>
+
+<h3>4. Comment fonctionne l'analyse modale ?</h3>
+<ol>
+  <li><b>Définir le modèle</b> : géométrie, rigidité des éléments, masse, conditions aux limites.</li>
+  <li><b>Assembler les matrices</b> : matrice de rigidité globale K et matrice de masse globale M.</li>
+  <li><b>Résoudre le problème aux valeurs propres</b> : trouver les valeurs propres ω² et les vecteurs propres φ tels que (K − ω²M)·φ = 0.</li>
+  <li><b>Interpréter les résultats</b> : examiner les fréquences propres (ω = √(valeur propre)) et les formes modales correspondantes.</li>
+</ol>
+
+<h4>4.1. Plusieurs modes de vibration</h4>
+<p>Comme pour l'analyse de flambement, il est souvent utile de calculer <b>plusieurs modes</b> plutôt que le seul mode fondamental. BeamZe calcule jusqu'au <b>nombre de modes demandés</b> (15 par défaut).</p>
+<p>Calculer plusieurs modes permet de :</p>
+<ul>
+  <li><b>Identifier tous les modes importants</b> : certains modes élevés peuvent être excitables par des sources spécifiques (ex: modes de flexion locale vs modes globaux).</li>
+  <li><b>Évaluer la densité modale</b> : si plusieurs fréquences propres sont proches, la structure peut présenter des couplages modaux importants.</li>
+  <li><b>Préparer une analyse dynamique complète</b> : les modes calculés serviront de base pour une analyse harmonique ou spectrale.</li>
+</ul>
+
+<h3>5. Applications de l'analyse modale</h3>
+<ul>
+  <li><b>Éviter la résonance</b> : s'assurer que les fréquences d'excitation (machines, vent, piétons) sont éloignées des fréquences propres.</li>
+  <li><b>Analyse séismique</b> : les modes sont la base des méthodes spectrales et de l'analyse modale spectrale.</li>
+  <li><b>Contrôle vibratoire</b> : dimensionner des amortisseurs ou des renforts pour réduire les vibrations.</li>
+  <li><b>Diagnostic dynamique</b> : comparer les fréquences calculées et mesurées pour détecter des endommagements.</li>
+</ul>
+
+<h3>6. Avantages et limites</h3>
+<h4>6.1. Avantages</h4>
+<ul>
+  <li>Identification des fréquences naturelles et modes de vibration.</li>
+  <li>Prévention de la résonance avec les sources d'excitation.</li>
+  <li>Base pour les analyses dynamiques avancées (harmonique, spectrale, transitoire).</li>
+  <li>Rapide à calculer (problème aux valeurs propres linéaire).</li>
+</ul>
+<h4>6.2. Limites</h4>
+<ul>
+  <li>Suppose un comportement élastique linéaire : ne prend pas en compte l'amortissement, la plastification ou les non-linéarités.</li>
+  <li>Les formes modales sont normalisées arbitrairement : leur amplitude n'a pas de signification physique directe.</li>
+  <li>Un modèle 2D ne capture que les modes dans son plan ; les modes hors plan nécessitent un modèle 3D.</li>
+  <li>Ne donne pas directement les réponses sous chargement dynamique : nécessite des analyses complémentaires.</li>
+</ul>
+
+<h3>7. Conclusion</h3>
+<p>L'analyse modale est un outil fundamental en dynamique des structures. Elle révèle les propriétés vibrationnelles inhérentes à une structure et permet d'anticiper les problèmes de résonance.
+Complémentaire de l'analyse statique et de l'analyse de flambement, elle constitue une étape indispensable dans la conception de structures soumises à des excitations dynamiques.</p>
+    <br/>
+    <br/>
+    <br/>
+  </main>
+</div>
+{% endblock %}

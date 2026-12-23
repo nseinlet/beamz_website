@@ -1,0 +1,93 @@
+{% extends "website-base.html" %}
+{% load i18n %}
+
+{% block canonicalurl %}/en/features/modal{% endblock %}
+{% block title %}Features - modal analysis{% endblock %}
+
+{% block menuclass-features %}text-white{% endblock %}
+{% block menuclass-features-sub %}text-white{% endblock %}
+
+{% block main %}
+<div class="container">
+  <main>
+<h1>Modal analysis of a 2D structure</h1>
+<p><b>Modal analysis</b> (or vibration analysis) is a dynamic method that determines the <b>natural frequencies</b> and <b>vibration modes</b> of a structure.
+Unlike static analysis which studies the response to constant loads, modal analysis reveals how a structure naturally vibrates when perturbed.
+This information is essential to avoid resonance with excitation sources (machinery, wind, seismic) and ensure the comfort and safety of structures.</p>
+
+<h3>1. What is modal analysis?</h3>
+<p>Modal analysis consists of <b>determining the vibration properties inherent to a structure</b>: its natural frequencies and the associated deformation shapes.
+These properties are characteristic of the structure itself (geometry, stiffness, mass, boundary conditions) and do not depend on the applied loading.</p>
+<p>When a structure is subjected to a perturbation (shock, vibration, seismic), it vibrates according to a combination of its natural modes. If the excitation frequency coincides with a natural frequency, a <b>resonance</b> phenomenon occurs that can significantly amplify deformations.</p>
+
+<h3>2. Natural frequencies and vibration modes</h3>
+<p>For a structure with <b>n degrees of freedom</b>, we obtain <b>n natural frequencies</b> and <b>n associated vibration modes</b>. Each mode is defined by:</p>
+<ul>
+  <li><b>The natural frequency</b> (ω or f in Hz): the rate at which the structure naturally vibrates in this mode.</li>
+  <li><b>The mode shape</b>: the relative deformation of the structure when vibrating in this mode. The displayed amplitude is arbitrary.</li>
+  <li><b>The modal participation factor</b>: indicates the importance of the mode in the global response of the structure.</li>
+</ul>
+<p>The first modes are generally the most important as they correspond to the largest deformations and are often the easiest to excite.</p>
+
+<h3>3. Modal analysis vs buckling analysis</h3>
+<p>Both analyses solve eigenvalue problems, but with different objectives and matrices:</p>
+<table class="table table-bordered">
+  <tr><th scope="col">Criterion</th><th scope="col">Modal analysis</th><th scope="col">Buckling analysis</th></tr>
+  <tr><th scope="row">Purpose</th><td>Determine natural frequencies and vibration modes</td><td>Identify critical instability loads</td></tr>
+  <tr><th scope="row">Domain</th><td>Dynamic</td><td>Stability (static)</td></tr>
+  <tr><th scope="row">Results</th><td>Natural frequencies (Hz), vibration modes</td><td>Critical load factors, buckling modes</td></tr>
+  <tr><th scope="row">Eigenvalue problem</th><td>(K − ω²M)·φ = 0</td><td>(K<sub>E</sub> − λ·K<sub>G</sub>)·φ = 0</td></tr>
+  <tr><th scope="row">Matrices involved</th><td>Stiffness K and mass M</td><td>Elastic stiffness K<sub>E</sub> and geometric stiffness K<sub>G</sub></td></tr>
+</table>
+<p>In short, modal analysis seeks <b>at what frequency</b> a structure naturally vibrates, while buckling analysis seeks <b>when</b> it loses stability under compression.</p>
+
+<h3>4. How does modal analysis work?</h3>
+<ol>
+  <li><b>Define the model</b>: geometry, member stiffness, mass, boundary conditions.</li>
+  <li><b>Assemble the matrices</b>: global stiffness matrix K and global mass matrix M.</li>
+  <li><b>Solve the eigenvalue problem</b>: find eigenvalues ω² and eigenvectors φ such that (K − ω²M)·φ = 0.</li>
+  <li><b>Interpret the results</b>: examine natural frequencies (ω = √(eigenvalue)) and corresponding mode shapes.</li>
+</ol>
+
+<h4>4.1. Multiple vibration modes</h4>
+<p>As with buckling analysis, it is often useful to calculate <b>multiple modes</b> rather than just the fundamental mode. BeamZe calculates up to the <b>requested number of modes</b> (15 by default).</p>
+<p>Calculating multiple modes allows to:</p>
+<ul>
+  <li><b>Identify all important modes</b>: some higher modes can be excitable by specific sources (ex: local bending modes vs global modes).</li>
+  <li><b>Assess modal density</b>: if several natural frequencies are close, the structure may present significant modal coupling.</li>
+  <li><b>Prepare a complete dynamic analysis</b>: the calculated modes will serve as a basis for harmonic or spectral analysis.</li>
+</ul>
+
+<h3>5. Applications of modal analysis</h3>
+<ul>
+  <li><b>Avoid resonance</b>: ensure that excitation frequencies (machinery, wind, pedestrians) are far from natural frequencies.</li>
+  <li><b>Seismic analysis</b>: modes are the basis of spectral methods and modal spectral analysis.</li>
+  <li><b>Vibration control</b>: design dampers or reinforcements to reduce vibrations.</li>
+  <li><b>Dynamic diagnostics</b>: compare calculated and measured frequencies to detect damage.</li>
+</ul>
+
+<h3>6. Advantages and limitations</h3>
+<h4>6.1. Advantages</h4>
+<ul>
+  <li>Identification of natural frequencies and vibration modes.</li>
+  <li>Prevention of resonance with excitation sources.</li>
+  <li>Basis for advanced dynamic analyses (harmonic, spectral, transient).</li>
+  <li>Quick to compute (linear eigenvalue problem).</li>
+</ul>
+<h4>6.2. Limitations</h4>
+<ul>
+  <li>Assumes linear elastic behavior: does not account for damping, yielding or nonlinearities.</li>
+  <li>Mode shapes are arbitrarily normalized: their amplitude has no direct physical meaning.</li>
+  <li>A 2D model only captures in-plane modes; out-of-plane modes require a 3D model.</li>
+  <li>Does not directly give responses under dynamic loading: requires complementary analyses.</li>
+</ul>
+
+<h3>7. Conclusion</h3>
+<p>Modal analysis is a fundamental tool in structural dynamics. It reveals the inherent vibration properties of a structure and helps anticipate resonance problems.
+Complementary to static analysis and buckling analysis, it is an indispensable step in the design of structures subjected to dynamic excitations.</p>
+    <br/>
+    <br/>
+    <br/>
+  </main>
+</div>
+{% endblock %}

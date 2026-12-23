@@ -1,0 +1,121 @@
+{% extends "website-base.html" %}
+{% load i18n %}
+
+{% block canonicalurl %}/fr/features/buckling{% endblock %}
+{% block title %}Fonctionnalités - analyse du flambement{% endblock %}
+
+{% block menuclass-features %}text-white{% endblock %}
+{% block menuclass-features-sub %}text-white{% endblock %}
+
+{% block main %}
+<div class="container">
+  <main>
+<h1>Analyse du flambement d'une structure en 2D</h1>
+<p>Le flambement est une perte de stabilité qui peut survenir lorsqu'une structure est soumise à des efforts de compression.
+Un élément élancé peut se déformer latéralement, même lorsque les contraintes calculées au premier ordre restent inférieures à la résistance du matériau.
+L'<b>analyse linéaire de flambement</b> estime les facteurs de charge critiques et les formes de déformation associées, afin d'identifier les modes d'instabilité possibles.</p>
+
+<h3>1. Qu'est-ce que le flambement ?</h3>
+<p>Lorsque la compression augmente, la résistance d'une structure aux déformations latérales diminue.
+À une charge critique, une structure idéale peut perdre sa stabilité et se déformer suivant une autre configuration d'équilibre.
+Le flambement peut concerner un élément isolé, comme un poteau, ou une ossature entière.</p>
+<p>La charge critique dépend de la géométrie, de la rigidité, des appuis et du chargement.
+Pour un poteau idéal et droit, articulé aux deux extrémités, la charge critique d'Euler est :</p>
+<p><b>P<sub>cr</sub> = &pi;<sup>2</sup>EI / L<sup>2</sup></b></p>
+<ul>
+  <li><b>E</b> : module d'Young.</li>
+  <li><b>I</b> : moment quadratique de la section pour la flexion dans le plan de flambement.</li>
+  <li><b>L</b> : longueur entre les appuis articulés.</li>
+</ul>
+<p>D'autres conditions d'appui modifient la longueur de flambement. La formule d'Euler suppose un comportement élastique et un poteau idéal parfaitement droit.</p>
+
+<h3>2. Analyse linéaire de flambement et calcul de second ordre</h3>
+<table class="table table-bordered">
+  <tr><th scope="col">Critère</th><th scope="col">Analyse linéaire de flambement</th><th scope="col">Calcul de second ordre</th></tr>
+  <tr><th scope="row">Objectif</th><td>Estimer les facteurs de charge critiques et les modes de flambement</td><td>Calculer l'équilibre en tenant compte des effets des déformations</td></tr>
+  <tr><th scope="row">Résultats</th><td>Facteurs de charge et formes relatives des modes</td><td>Déplacements et efforts internes sous les charges appliquées</td></tr>
+  <tr><th scope="row">Imperfections</th><td>Suppose généralement une structure idéalisée</td><td>Peut prendre en compte les imperfections si elles sont incluses dans le modèle</td></tr>
+</table>
+<p>Ces analyses sont complémentaires : le facteur de flambement indique une sensibilité à l'instabilité, tandis que le
+<a href="/fr/features/second-order">calcul de second ordre</a> évalue les effets des déformations sous le chargement appliqué.</p>
+
+<h3>3. Quand utiliser l'analyse de flambement ?</h3>
+<ul>
+  <li>Poteaux, contreventements et autres éléments comprimés élancés.</li>
+  <li>Ossatures susceptibles de se déplacer latéralement sous des charges verticales et horizontales combinées.</li>
+  <li>Comparaison de dispositions d'appuis ou de contreventements et identification des modes d'instabilité possibles.</li>
+</ul>
+
+<h3>4. Comment fonctionne l'analyse linéaire de flambement ?</h3>
+<ol>
+  <li><b>Définir le modèle</b> : géométrie, rigidité des éléments, liaisons, appuis et cas de charge de référence.</li>
+  <li><b>Calculer l'état de référence</b> : déterminer les efforts internes dus aux charges de référence.</li>
+  <li><b>Rechercher les modes de flambement</b> : résoudre un problème aux valeurs propres à partir des rigidités élastique et géométrique de la structure.</li>
+  <li><b>Interpréter les résultats</b> : examiner les facteurs de charge positifs et les formes de modes correspondantes.</li>
+</ol>
+<p>Un facteur de charge critique multiplie <b>l'ensemble du chargement de référence</b>. Par exemple, un facteur de 3 correspond à un chargement critique idéalisé trois fois supérieur au chargement de référence.
+La forme du mode représente une déformation relative : son amplitude affichée est arbitraire et ne constitue pas un déplacement prédit.</p>
+
+<h4>4.1. Plusieurs modes de flambement</h4>
+<p>BeamZe calcule jusqu'au <b>nombre de modes de flambement demandés</b>, avec 15 modes demandés par défaut.
+Chaque mode associe un facteur de
+charge critique à une forme de déformation possible pour un même chargement de référence. Le plus petit facteur
+positif indique la première instabilité prédite par le modèle idéalisé ; les facteurs plus élevés révèlent
+d'autres modes possibles, comme le déplacement latéral de l'ossature ou la flexion d'éléments individuels.</p>
+<p><b>Pourquoi calculer plusieurs modes ?</b> Calculer uniquement le premier mode peut être insuffisant pour les raisons suivantes :</p>
+<ul>
+  <li><b>Modes couplés ou proches</b> : lorsque plusieurs facteurs critiques sont très proches, le premier mode seul ne révèle pas toute la palette des déformations possibles. D'autres modes peuvent correspondre à des mécanismes différents (flexion locale d'un élément vs instabilité globale de l'ossature).</li>
+  <li><b>Sensibilité aux imperfections</b> : dans la réalité, les imperfections géométriques peuvent favoriser un mode qui n'est pas le premier dans le modèle idéalisé. Examiner plusieurs modes aide à identifier tous les scénarios critiques.</li>
+  <li><b>Comparaison de configurations</b> : lorsqu'on compare différentes dispositions d'appuis ou de contreventements, les modes d'ordre supérieur peuvent révéler des améliorations ou des dégradations qui ne sont pas visibles au premier mode.</li>
+</ul>
+<p>L'examen de plusieurs modes aide à identifier différentes parties vulnérables de la structure, notamment
+lorsque les facteurs critiques sont proches. Ces modes ne constituent pas une succession de ruptures réelles :
+les imperfections et le comportement non linéaire peuvent modifier la réponse et la charge d'instabilité.</p>
+
+<h4>4.2. Différence avec l'analyse modale</h4>
+<p>L'<b>analyse de flambement</b> et l'<b>analyse modale</b> résolvent toutes deux des problèmes aux valeurs propres, mais avec des objectifs et des matrices différentes :</p>
+<table class="table table-bordered">
+  <tr><th scope="col">Critère</th><th scope="col">Analyse de flambement</th><th scope="col">Analyse modale</th></tr>
+  <tr><th scope="row">Objectif</th><td>Identifier les charges critiques d'instabilité</td><td>Déterminer les fréquences propres et modes de vibration</td></tr>
+  <tr><th scope="row">Domaine</th><td>Stabilité (statique)</td><td>Dynamique</td></tr>
+  <tr><th scope="row">Résultats</th><td>Facteurs de charge critiques, modes de flambement</td><td>Fréquences naturelles, modes vibrationnels</td></tr>
+  <tr><th scope="row">Problème aux valeurs propres</th><td>(K<sub>E</sub> − λ·K<sub>G</sub>)·φ = 0</td><td>(K − ω²M)·φ = 0</td></tr>
+  <tr><th scope="row">Matrices en jeu</th><td>Rigidité élastique K<sub>E</sub> et rigidité géométrique K<sub>G</sub></td><td>Rigidité K et masse M</td></tr>
+</table>
+<p>En résumé, le flambement cherche <b>quand</b> une structure perd sa stabilité sous compression, tandis que l'analyse modale cherche <b>à quelle fréquence</b> elle vibre naturellement.</p>
+
+<h4>4.3. Multiplicateur maximum de charges</h4>
+<p>BeamZe ne recherche pas tous les facteurs de charge critiques possibles, mais seulement ceux situés dans un <b>intervalle défini</b> :
+entre 0 et un <b>multiplicateur maximum de charges</b> (paramètre <code>load_mult</code>). Seuls les facteurs de charge positifs inférieurs à cette borne sont conservés et triés par ordre croissant.</p>
+<p>Ce paramètre a plusieurs implications :</p>
+<ul>
+  <li><b>Borne supérieure pratique</b> : il évite de calculer des modes avec des facteurs de charge excessivement élevés qui seraient physiquement irréalistes ou sans intérêt pour le dimensionnement.</li>
+  <li><b>Performance de calcul</b> : en limitant l'intervalle de recherche, on réduit le nombre de modes à examiner et on accélère le calcul.</li>
+  <li><b>Interprétation des résultats</b> : si aucun facteur critique n'est trouvé dans l'intervalle [0, load_mult], cela signifie que la structure est stable pour des chargements jusqu'à <code>load_mult</code> fois le chargement de référence (dans le modèle idéalisé).</li>
+  <li><b>Choix du paramètre</b> : la valeur doit être choisie en fonction du domaine d'étude. Une valeur trop faible peut masquer des modes critiques ; une valeur trop élevée peut ralentir le calcul sans gain d'information.</li>
+</ul>
+
+<h3>5. Avantages et limites</h3>
+<h4>5.1. Avantages</h4>
+<ul>
+  <li>Identification des modes d'instabilité globaux ou d'éléments.</li>
+  <li>Comparaison de configurations et évaluation de la sensibilité au chargement modélisé.</li>
+  <li>Évaluation préliminaire de la stabilité élastique.</li>
+</ul>
+<h4>5.2. Limites</h4>
+<ul>
+  <li>Les résultats dépendent du modèle, notamment des appuis, des liaisons, du maillage et du chargement.</li>
+  <li>L'analyse aux valeurs propres idéalisée ne prend pas directement en compte les imperfections, la plastification ou le comportement non linéaire.</li>
+  <li>Un modèle 2D ne représente que les modes d'instabilité dans son plan ; le flambement hors plan et le voilement local nécessitent des modèles adaptés.</li>
+  <li>Les facteurs critiques ne sont pas des coefficients de sécurité de calcul. Les normes applicables et les vérifications complémentaires restent nécessaires.</li>
+</ul>
+
+<h3>6. Conclusion</h3>
+<p>L'analyse de flambement aide à identifier comment et sous quel chargement proportionnel une structure idéalisée peut perdre sa stabilité.
+Ses résultats doivent être interprétés en tenant compte des effets du second ordre, des imperfections, du comportement des matériaux et des exigences de dimensionnement applicables.</p>
+    <br/>
+    <br/>
+    <br/>
+  </main>
+</div>
+{% endblock %}
